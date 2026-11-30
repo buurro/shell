@@ -66,6 +66,7 @@
           modules = [
             self.darwinModules.default
             self.darwinModules.work
+            self.darwinModules.workstation
             self.darwinModules.linux-builder
             home-manager.darwinModules.home-manager
           ];
@@ -217,6 +218,7 @@
       darwinModules = {
         default = ./modules/darwin/base/default.nix;
         work = ./modules/darwin/work/default.nix;
+        workstation = ./modules/darwin/workstation/default.nix;
         linux-builder = ./modules/darwin/linux-builder.nix;
       };
 

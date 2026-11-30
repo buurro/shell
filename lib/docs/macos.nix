@@ -6,15 +6,14 @@
 }: let
   md = import ./md.nix {inherit lib;};
   cfg = import ../../modules/darwin/base/default.nix {inherit pkgs inputs;};
+  workstation = import ../../modules/darwin/workstation/default.nix;
 
-  masRows =
-    lib.mapAttrsToList (
-      name: id: [
-        (md.link (md.esc name) "https://apps.apple.com/app/id${toString id}")
-        (md.code (toString id))
-      ]
-    )
-    cfg.homebrew.masApps;
+  masRows = lib.mapAttrsToList (
+    name: id: [
+      (md.link (md.esc name) "https://apps.apple.com/app/id${toString id}")
+      (md.code (toString id))
+    ]
+  );
 
   # Tap-qualified casks (foo/tap/bar) aren't listed on formulae.brew.sh.
   caskLink = c:
@@ -35,7 +34,9 @@ in ''
 
   # macOS setup
 
-  nix-darwin base module shared by all Macs.
+  nix-darwin base module shared by all Macs. Actively used Macs also
+  import the workstation module (`modules/darwin/workstation/default.nix`)
+  for desktop apps; unattended ones skip it to save storage.
 
   ## Homebrew casks
 
@@ -43,7 +44,15 @@ in ''
 
   ## Mac App Store apps
 
-  ${md.table ["App" "ID"] masRows}
+  ${md.table ["App" "ID"] (masRows cfg.homebrew.masApps)}
+
+  ## Workstation casks
+
+  ${md.bullets (map caskLink workstation.homebrew.casks)}
+
+  ## Workstation Mac App Store apps
+
+  ${md.table ["App" "ID"] (masRows workstation.homebrew.masApps)}
 
   ## System packages
 

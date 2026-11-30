@@ -2,19 +2,31 @@
 
 # macOS setup
 
-nix-darwin base module shared by all Macs.
+nix-darwin base module shared by all Macs. Actively used Macs also
+import the workstation module (`modules/darwin/workstation/default.nix`)
+for desktop apps; unattended ones skip it to save storage.
 
 ## Homebrew casks
 
 - [`1password`](https://formulae.brew.sh/cask/1password)
 - `1password/tap/1password-cli`
+- [`ghostty`](https://formulae.brew.sh/cask/ghostty)
+- [`google-chrome`](https://formulae.brew.sh/cask/google-chrome)
+- [`tailscale-app`](https://formulae.brew.sh/cask/tailscale-app)
+
+## Mac App Store apps
+
+| App | ID |
+| --- | --- |
+| [WireGuard](https://apps.apple.com/app/id1451685025) | `1451685025` |
+
+## Workstation casks
+
 - [`appcleaner`](https://formulae.brew.sh/cask/appcleaner)
 - [`audacity`](https://formulae.brew.sh/cask/audacity)
 - [`dbeaver-community`](https://formulae.brew.sh/cask/dbeaver-community)
 - [`discord`](https://formulae.brew.sh/cask/discord)
 - [`firefox`](https://formulae.brew.sh/cask/firefox)
-- [`ghostty`](https://formulae.brew.sh/cask/ghostty)
-- [`google-chrome`](https://formulae.brew.sh/cask/google-chrome)
 - [`iina`](https://formulae.brew.sh/cask/iina)
 - [`iterm2`](https://formulae.brew.sh/cask/iterm2)
 - [`jellyfin-media-player`](https://formulae.brew.sh/cask/jellyfin-media-player)
@@ -26,11 +38,10 @@ nix-darwin base module shared by all Macs.
 - [`raspberry-pi-imager`](https://formulae.brew.sh/cask/raspberry-pi-imager)
 - [`raycast`](https://formulae.brew.sh/cask/raycast)
 - [`spotify`](https://formulae.brew.sh/cask/spotify)
-- [`tailscale-app`](https://formulae.brew.sh/cask/tailscale-app)
 - [`visual-studio-code`](https://formulae.brew.sh/cask/visual-studio-code)
 - [`zed`](https://formulae.brew.sh/cask/zed)
 
-## Mac App Store apps
+## Workstation Mac App Store apps
 
 | App | ID |
 | --- | --- |
@@ -40,7 +51,6 @@ nix-darwin base module shared by all Macs.
 | [Microsoft Word](https://apps.apple.com/app/id462054704) | `462054704` |
 | [Speedtest by Ookla](https://apps.apple.com/app/id1153157709) | `1153157709` |
 | [Telegram](https://apps.apple.com/app/id747648890) | `747648890` |
-| [WireGuard](https://apps.apple.com/app/id1451685025) | `1451685025` |
 
 ## System packages
 
