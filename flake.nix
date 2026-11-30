@@ -52,6 +52,15 @@
           ];
           specialArgs = {inherit inputs;};
         };
+        "kettle" = darwin.lib.darwinSystem {
+          system = "aarch64-darwin";
+          modules = [
+            self.darwinModules.default
+            self.darwinModules.work
+            home-manager.darwinModules.home-manager
+          ];
+          specialArgs = {inherit inputs;};
+        };
         "lamp" = darwin.lib.darwinSystem {
           system = "aarch64-darwin";
           modules = [
