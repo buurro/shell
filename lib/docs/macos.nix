@@ -5,7 +5,7 @@
   inputs,
 }: let
   md = import ./md.nix {inherit lib;};
-  cfg = import ../../modules/darwin/base/default.nix {inherit pkgs inputs;};
+  cfg = import ../../modules/darwin/base/default.nix {inherit pkgs lib inputs;};
   workstation = import ../../modules/darwin/workstation/default.nix;
 
   masRows = lib.mapAttrsToList (
