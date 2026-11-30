@@ -25,7 +25,29 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "bak";
-    users.marco = import ../../home-manager/base/default.nix;
+    users.marco = {
+      imports = [../../home-manager/base/default.nix];
+      programs.ghostty = {
+        enable = true;
+        package = null;
+        settings = {
+          font-family = "MesloLGSDZ Nerd Font";
+          font-size = 15;
+          cursor-style = "block";
+          cursor-style-blink = false;
+          cursor-color = "#797787";
+          cursor-text = "#FFFFFF";
+          shell-integration-features = "no-cursor";
+          macos-icon = "custom-style";
+          macos-icon-ghost-color = "#AAAAAA";
+          macos-icon-screen-color = "#C8A2C8";
+          theme = "Catppuccin Macchiato";
+          keybind = "shift+enter=text:\\n";
+          window-decoration = "auto";
+          bell-features = "no-audio";
+        };
+      };
+    };
     extraSpecialArgs = {
       inherit inputs;
     };
