@@ -1,16 +1,13 @@
 {pkgs, ...}: {
-  environment.systemPackages = with pkgs; [
+  home-manager.users.marco.home.packages = with pkgs; [
     buildkit
     go
+    k3d
     terragrunt
+    tilt
   ];
   homebrew = {
     enable = true;
-    brews = [
-      "helm"
-      "k3d"
-      "tilt"
-    ];
     casks = [
       "slack"
     ];
