@@ -46,7 +46,6 @@
         "heater" = darwin.lib.darwinSystem {
           system = "aarch64-darwin";
           modules = [
-            ./hosts/heater/configuration.nix
             self.darwinModules.default
             self.darwinModules.work
             home-manager.darwinModules.home-manager
@@ -56,7 +55,6 @@
         "lamp" = darwin.lib.darwinSystem {
           system = "aarch64-darwin";
           modules = [
-            ./hosts/lamp/configuration.nix
             self.darwinModules.default
             self.darwinModules.work
             self.darwinModules.linux-builder
