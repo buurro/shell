@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   inputs,
   ...
@@ -72,6 +73,8 @@
   homebrew = {
     enable = true;
     enableZshIntegration = true;
+    onActivation.cleanup = lib.mkDefault "uninstall";
+    brews = ["mas"];
     masApps = {
       "WireGuard" = 1451685025;
     };
