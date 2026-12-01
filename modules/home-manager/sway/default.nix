@@ -87,9 +87,9 @@ in {
 
   programs.rofi = {
     enable = true; # wayland support is in the main rofi package now
-    font = "${font} 11";
-    terminal = lib.getExe pkgs.alacritty;
-    extraConfig = {
+    settings = {
+      font = "${font} 11";
+      terminal = lib.getExe pkgs.alacritty;
       modi = "drun,run,window";
       show-icons = true;
       drun-display-format = "{name}";
