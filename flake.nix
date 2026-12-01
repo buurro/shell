@@ -56,7 +56,9 @@
           system = "aarch64-darwin";
           modules = [
             self.darwinModules.default
-            self.darwinModules.work
+            self.darwinModules.linux-builder
+            # 16g host; vz caps the vm at the host's ram
+            {nix.linux-builder.config.virtualisation.darwin-builder.memorySize = 6 * 1024;}
             home-manager.darwinModules.home-manager
           ];
           specialArgs = {inherit inputs;};

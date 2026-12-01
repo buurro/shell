@@ -27,14 +27,28 @@
 }: let
   port = 31022; # nixpkgs' virtualisation.darwin-builder.hostPort default
   cfg = config.nix.linux-builder;
+  hostKeyBase64 = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUpCV2N4Yi9CbGFxdDFhdU90RStGOFFVV3JVb3RpQzVxQkorVXVFV2RWQ2Igcm9vdEBuaXhvcwo=";
+  knownHosts = pkgs.runCommand "linux-builder-known-hosts" {} ''
+    echo "linux-builder $(echo ${hostKeyBase64} | base64 -d)" > $out
+  '';
+  logFile = "/Users/marco/Library/Logs/linux-builder.log";
   builderctl = pkgs.writeShellScriptBin "linux-builder" ''
     set -e
     target="gui/$(id -u)/org.nixos.linux-builder"
-    # vzvm's proxy accepts tcp on the port as soon as it starts and holds
-    # the connection until sshd in the guest answers on vsock — only an
-    # ssh banner (the server talks first) proves the builder can serve
+    builder_ssh() {
+      ${pkgs.openssh}/bin/ssh -p ${toString port} \
+        -i "$HOME/.cache/linux-builder/keys/builder_ed25519" -o IdentitiesOnly=yes \
+        -o HostKeyAlias=linux-builder -o UserKnownHostsFile=${knownHosts} \
+        builder@127.0.0.1 "$@"
+    }
+    # vzvm's proxy accepts tcp as soon as it starts and boots the guest on
+    # the first connection, so only a login proves the builder serves.
+    # keep it to one connection per probe: the guest's sshd-vsock.socket
+    # pauses for 30s after 50 connections (PollLimitBurst), locking out
+    # nix-daemon too; ssh-keyscan opens six. 127.0.0.1: vzvm listens on
+    # ipv4 only
     up() {
-      printf "" | nc -w 2 localhost ${toString port} 2>/dev/null | grep -q "^SSH-"
+      builder_ssh -o BatchMode=yes -o ConnectTimeout=3 true 2>/dev/null
     }
     case "''${1:-}" in
       start)
@@ -50,14 +64,26 @@
         launchctl kill TERM "$target"
         ;;
       status)
-        if up; then
-          echo running
+        # a probe would boot the idle guest, so report the agent only
+        if launchctl print "$target" 2>/dev/null | grep -q "state = running"; then
+          echo "running (guest boots on demand, stops after 10m idle)"
         else
           echo stopped
         fi
         ;;
+      ssh)
+        shift
+        builder_ssh "$@"
+        ;;
+      logs)
+        echo "== ${logFile}"
+        tail -n 20 ${logFile} 2>/dev/null || true
+        echo "== vzvm (host and guest console), last ''${2:-15m}"
+        /usr/bin/log show --style compact --last "''${2:-15m}" \
+          --predicate 'subsystem == "systems.applicative.vzvm"'
+        ;;
       *)
-        echo "usage: linux-builder start|stop|status" >&2
+        echo "usage: linux-builder start|stop|status|ssh [cmd]|logs [duration]" >&2
         exit 1
         ;;
     esac
@@ -75,10 +101,11 @@ in {
       virtualisation.darwin-builder = {
         # the vz guest's root — and with it /tmp, where builds run — is a
         # tmpfs capped at half the ram, so this also sets the build scratch
-        # limit (~16g). vz only backs the pages the guest touches. moving
-        # build-dir onto the data disk would lift the cap but changes the
-        # guest closure (see above)
-        memorySize = 32 * 1024;
+        # limit (~16g at the default). vz only backs the pages the guest
+        # touches, but refuses more than the host's ram, so smaller hosts
+        # override this. moving build-dir onto the data disk would lift
+        # the cap but changes the guest closure (see above)
+        memorySize = lib.mkDefault (32 * 1024);
         # sparse raw data disk (still named nixos.qcow2 so `ephemeral`
         # wipes it), so capacity is free on the host. it backs the guest's
         # writable store overlay at /nix/.rw-store
@@ -131,6 +158,8 @@ in {
     serviceConfig = {
       KeepAlive = false;
       RunAtLoad = false;
+      StandardOutPath = logFile;
+      StandardErrorPath = logFile;
     };
   };
 
@@ -145,7 +174,7 @@ in {
       hostName = "linux-builder";
       sshUser = "builder";
       sshKey = "/Users/marco/.cache/linux-builder/keys/builder_ed25519";
-      publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUpCV2N4Yi9CbGFxdDFhdU90RStGOFFVV3JVb3RpQzVxQkorVXVFV2RWQ2Igcm9vdEBuaXhvcwo=";
+      publicHostKey = hostKeyBase64;
       inherit (cfg) mandatoryFeatures maxJobs protocol speedFactor supportedFeatures systems;
     }
   ];
