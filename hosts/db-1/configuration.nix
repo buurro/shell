@@ -23,11 +23,7 @@
     '';
   };
 
-  nix.gc = {
-    automatic = true;
-    options = "--delete-old";
-    dates = "monthly";
-  };
+  nix.gc.dates = "monthly";
 
   system.stateVersion = "25.05";
 }

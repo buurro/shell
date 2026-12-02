@@ -8,11 +8,6 @@
     fsType = "ext4";
   };
 
-  nix.gc = {
-    automatic = true;
-    options = "--delete-old";
-  };
-
   boot.loader = {
     grub.enable = false;
     generic-extlinux-compatible.enable = true;

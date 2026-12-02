@@ -113,7 +113,7 @@
     acceptTerms = true;
     defaults = {
       email = inputs.self.users.marco.emailFor "acme";
-        group = "nginx";
+      group = "nginx";
       dnsProvider = "cloudflare";
       environmentFile = "/mnt/persist/var/lib/secrets/cloudflare-fridge-acme";
     };
@@ -145,11 +145,6 @@
     device = "dmz-nas.dmz:/volume1/fun";
     fsType = "nfs";
     options = ["x-systemd.automount" "noauto"];
-  };
-
-  nix.gc = {
-    automatic = true;
-    options = "--delete-old";
   };
 
   system.stateVersion = "25.11";

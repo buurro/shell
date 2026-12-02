@@ -104,11 +104,6 @@
     options = ["x-systemd.automount" "noauto"];
   };
 
-  nix.gc = {
-    automatic = true;
-    options = "--delete-old";
-  };
-
   boot.loader.grub = {
     efiSupport = true;
     efiInstallAsRemovable = true;

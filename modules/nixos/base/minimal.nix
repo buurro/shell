@@ -69,6 +69,11 @@
 
   nix.channel.enable = false;
 
+  nix.gc = {
+    automatic = true;
+    options = "--delete-old";
+  };
+
   system.autoUpgrade = {
     enable = lib.mkDefault true;
     flake = "github:buurro/shell";

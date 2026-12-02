@@ -44,11 +44,7 @@
     '';
   };
 
-  nix.gc = {
-    automatic = true;
-    options = "--delete-old";
-    dates = "monthly";
-  };
+  nix.gc.dates = "monthly";
 
   boot.loader.grub = {
     efiSupport = true;
