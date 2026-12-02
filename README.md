@@ -15,21 +15,6 @@ My macOS + Linux shell setup
 sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake github:buurro/shell
 ```
 
-### Host: blender
-
-### nginx https
-
-Create a token in the [Cloudflare dashboard](https://dash.cloudflare.com/profile/api-tokens) with the following permissions:
-
-- Zone.Zone
-- Zone.DNS
-
-Add the token to the file `/var/lib/secrets/cloudflare-blender-acme` :
-
-```
-CF_DNS_API_TOKEN=<token>
-```
-
 ## Credits
 
 Desktop background — `modules/home-manager/sway/assets/cafe-at-night_00_3840x2160.png`
