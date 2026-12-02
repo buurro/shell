@@ -28,7 +28,6 @@ for desktop apps; unattended ones skip it to save storage.
 - [`discord`](https://formulae.brew.sh/cask/discord)
 - [`firefox`](https://formulae.brew.sh/cask/firefox)
 - [`iina`](https://formulae.brew.sh/cask/iina)
-- [`iterm2`](https://formulae.brew.sh/cask/iterm2)
 - [`jellyfin-media-player`](https://formulae.brew.sh/cask/jellyfin-media-player)
 - [`mac-mouse-fix`](https://formulae.brew.sh/cask/mac-mouse-fix)
 - [`marta`](https://formulae.brew.sh/cask/marta)

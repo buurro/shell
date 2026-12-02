@@ -16,7 +16,6 @@
       "discord"
       "firefox"
       "iina"
-      "iterm2"
       "jellyfin-media-player"
       "mac-mouse-fix"
       "marta"

@@ -105,11 +105,6 @@ in {
       zstyle :bracketed-paste-magic paste-finish pastefinish
       ### Fix slowness of pastes
 
-      # iterm2 integration
-      if [ -f $HOME/.iterm2_shell_integration.zsh ]; then
-        source $HOME/.iterm2_shell_integration.zsh
-      fi
-
       run() {
         _pkg=$1
         shift
@@ -144,5 +139,4 @@ in {
   };
 
   home.file.".config/starship.toml".source = ./config/starship.toml;
-  home.file.".iterm2_shell_integration.zsh".source = ./config/iterm2_shell_integration.zsh;
 }

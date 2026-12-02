@@ -59,9 +59,6 @@ in {
       lazydocker
       nil
       nix-tree
-      nixd
-      nixfmt
-      nixpkgs-fmt
       nnn
       nodejs
       ookla-speedtest
