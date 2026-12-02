@@ -108,8 +108,7 @@
     acceptTerms = true;
     defaults = {
       email = inputs.self.users.marco.emailFor "acme";
-      # server = "https://acme-staging-v02.api.letsencrypt.org/directory";
-      group = "nginx";
+        group = "nginx";
       dnsProvider = "cloudflare";
       environmentFile = "/mnt/persist/var/lib/secrets/cloudflare-fridge-acme";
     };

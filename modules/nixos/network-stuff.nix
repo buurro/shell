@@ -46,7 +46,6 @@ in {
   config =
     mkIf cfg.enable
     {
-      # services.resolved.enable = true;
       systemd.services =
         {
           wg = {
@@ -86,13 +85,11 @@ in {
             };
           };
         }
-        // mapAttrs # todo: generate service name
-        
-        (portName: portConfig: {
+        // mapAttrs
+        (_portName: portConfig: {
           wantedBy = ["multi-user.target"];
           after = ["wg.service"];
           requires = ["wg.service"];
-          # wantedBy = [ "network.target" ];
           serviceConfig = {
             ExecStart = with pkgs; ''
               ${socat}/bin/socat tcp-listen:${toString portConfig.localPort},fork,reuseaddr exec:'${iproute2}/bin/ip netns exec wg ${socat}/bin/socat STDIO "tcp-connect:127.0.0.1:${toString portConfig.namespacePort}"',nofork

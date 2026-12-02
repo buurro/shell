@@ -10,11 +10,6 @@
     (inputs.self.rev or inputs.self.dirtyRev or "unknown") + "\n";
 
   nix.distributedBuilds = true;
-  # nix.buildMachines = [{
-  #   hostName = "blender";
-  #   systems = [ "x86_64-linux" "aarch64-linux" ];
-  #   sshUser = "marco";
-  # }];
   nixpkgs.config.allowUnfree = true;
   nix.settings.trusted-users = ["root" "marco"];
 

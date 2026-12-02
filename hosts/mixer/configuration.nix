@@ -27,7 +27,6 @@
   security.acme.acceptTerms = true;
   security.acme.defaults = {
     email = inputs.self.users.marco.emailFor "acme";
-    # server = "https://acme-staging-v02.api.letsencrypt.org/directory";
     group = "nginx";
     dnsProvider = "cloudflare";
     environmentFile = config.age.secrets."somefile.zip".path;
@@ -55,10 +54,7 @@
     enable = true;
     enable32Bit = true;
   };
-  services.jellyfin = {
-    enable = true;
-    # dataDir = "/mnt/persist/var/lib/jellyfin";
-  };
+  services.jellyfin.enable = true;
   security.acme.certs."jellyfin.somefile.zip" = {
     domain = "jellyfin.somefile.zip";
   };

@@ -204,7 +204,6 @@
               users.users.root.openssh.authorizedKeys.keys = self.users.marco.ssh.publicKeys;
             }
           ];
-          # specialArgs = { inherit inputs; };
         };
       };
 
@@ -225,7 +224,7 @@
       };
 
       homeConfigurations = let
-        codebergMirrors = final: prev: {
+        codebergMirrors = _final: prev: {
           vimPlugins =
             prev.vimPlugins
             // nixpkgs.lib.genAttrs ["nvim-lint" "nvim-dap" "nvim-dap-python"] (name:

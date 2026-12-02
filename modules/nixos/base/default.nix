@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  inputs,
-  ...
-}: let
+{pkgs, ...}: let
   resize = pkgs.writeScriptBin "resize" ''
     if [ -e /dev/tty ]; then
       old=$(stty -g)
@@ -21,36 +16,28 @@ in {
     ../home-manager.nix
   ];
 
-  options = {};
+  networking.firewall.allowedTCPPorts = [
+    5201 # iperf3
+  ];
 
-  config = {
-    networking.firewall.allowedTCPPorts = [
-      5201 # iperf3
+  environment.systemPackages = with pkgs; [
+    iperf3
+    traceroute
+  ];
+
+  virtualisation.vmVariant = {
+    virtualisation.graphics = false;
+    virtualisation.qemu.options = [
+      "-append 'console=ttyS0'"
+      "-serial mon:stdio"
     ];
+    virtualisation.diskSize = 8000;
+    virtualisation.memorySize = 2048;
+    environment.systemPackages = [resize];
+    environment.loginShellInit = "${resize}/bin/resize";
 
-    environment.systemPackages = with pkgs; [
-      iperf3
-      traceroute
-    ];
-
-    programs.nix-ld.enable = lib.mkDefault true; # fixes vscode server and other stuff
-
-    virtualisation.vmVariant = {
-      virtualisation.graphics = false;
-      virtualisation.qemu.options = [
-        "-append 'console=ttyS0'"
-        "-serial mon:stdio"
-      ];
-      virtualisation.diskSize = 8000;
-      virtualisation.memorySize = 2048;
-      environment.systemPackages = [resize];
-      environment.loginShellInit = "${resize}/bin/resize";
-
-      users.users.marco.initialPassword = "marco";
-      security.acme.defaults.server = "https://127.0.0.1";
-      security.acme.preliminarySelfsigned = true;
-    };
-
-    nixpkgs.config.allowUnfree = true;
+    users.users.marco.initialPassword = "marco";
+    security.acme.defaults.server = "https://127.0.0.1";
+    security.acme.preliminarySelfsigned = true;
   };
 }
