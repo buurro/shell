@@ -13,7 +13,7 @@
 | `github-runner` | NixOS | `x86_64-linux` | `25.05` |
 | `headlessvm` | NixOS | `aarch64-linux` | `25.11` |
 | `k8s-lab` | NixOS | `x86_64-linux` | `24.11` |
-| `live` | NixOS | `x86_64-linux` | `26.11` |
+| `live` | NixOS | `x86_64-linux` | `27.05` |
 | `mixer` | NixOS | `x86_64-linux` | `24.11` |
 | `qraspi` | NixOS | `aarch64-linux` | `26.05` |
 | `swayvm` | NixOS | `aarch64-linux` | `25.11` |
