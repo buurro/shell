@@ -14,6 +14,10 @@
   nix.settings.trusted-users = ["root" "marco"];
 
   nix.channel.enable = false;
+  nix.gc = {
+    automatic = lib.mkDefault true;
+    options = "--delete-old";
+  };
   users.users."marco".home = "/Users/marco";
   system.primaryUser = "marco";
 

@@ -1,4 +1,6 @@
 {
+  nix.gc.automatic = false;
+
   homebrew = {
     onActivation.cleanup = "none";
     masApps = {
