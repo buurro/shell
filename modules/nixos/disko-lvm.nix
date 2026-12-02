@@ -1,8 +1,21 @@
-# Example to create a bios compatible gpt partition
-{...}: {
-  disko.devices = {
+{
+  config,
+  lib,
+  inputs,
+  ...
+}: let
+  cfg = config.modules.disko-lvm;
+in {
+  imports = [inputs.disko.nixosModules.disko];
+
+  options.modules.disko-lvm = {
+    device = lib.mkOption {type = lib.types.str;};
+    swapSize = lib.mkOption {type = lib.types.str;};
+  };
+
+  config.disko.devices = {
     disk.disk1 = {
-      device = "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi0";
+      inherit (cfg) device;
       type = "disk";
       content = {
         type = "gpt";
@@ -33,26 +46,20 @@
         };
       };
     };
-    lvm_vg = {
-      pool = {
-        type = "lvm_vg";
-        lvs = {
-          swap = {
-            size = "8G";
-            content = {
-              type = "swap";
-            };
-          };
-          root = {
-            size = "100%FREE";
-            content = {
-              type = "filesystem";
-              format = "ext4";
-              mountpoint = "/";
-              mountOptions = [
-                "defaults"
-              ];
-            };
+    lvm_vg.pool = {
+      type = "lvm_vg";
+      lvs = {
+        swap = {
+          size = cfg.swapSize;
+          content.type = "swap";
+        };
+        root = {
+          size = "100%FREE";
+          content = {
+            type = "filesystem";
+            format = "ext4";
+            mountpoint = "/";
+            mountOptions = ["defaults"];
           };
         };
       };

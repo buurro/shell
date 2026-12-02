@@ -5,6 +5,8 @@
   inputs,
   ...
 }: {
+  imports = [inputs.agenix.nixosModules.default];
+
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
   environment.etc."flake-revision".text =

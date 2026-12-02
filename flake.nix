@@ -37,8 +37,6 @@
     nixpkgs,
     darwin,
     home-manager,
-    disko,
-    agenix,
     ...
   } @ inputs:
     {
@@ -76,127 +74,63 @@
         };
       };
 
-      nixosConfigurations = {
-        "blender" = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            ./hosts/blender/configuration.nix
-            self.nixosModules.default
-            disko.nixosModules.disko
-            agenix.nixosModules.default
-          ];
-          specialArgs = {inherit inputs;};
-        };
+      nixosConfigurations = let
+        mkHost = system: modules:
+          nixpkgs.lib.nixosSystem {
+            inherit system modules;
+            specialArgs = {inherit inputs;};
+          };
+      in {
+        blender = mkHost "x86_64-linux" [
+          ./hosts/blender/configuration.nix
+          self.nixosModules.default
+        ];
+        qraspi = mkHost "aarch64-linux" [
+          ./hosts/qraspi/configuration.nix
+          ./modules/nixos/adguard-home.nix
+          self.nixosModules.minimal
+        ];
+        wraspi = mkHost "aarch64-linux" [
+          ./hosts/wraspi/configuration.nix
+          ./modules/nixos/adguard-home.nix
+          self.nixosModules.minimal
+        ];
+        mixer = mkHost "x86_64-linux" [
+          ./hosts/mixer/configuration.nix
+          self.nixosModules.minimal
+        ];
+        k8s-lab = mkHost "x86_64-linux" [
+          ./hosts/k8s-lab/configuration.nix
+          self.nixosModules.minimal
+        ];
+        github-runner = mkHost "x86_64-linux" [
+          ./hosts/github-runner/configuration.nix
+          self.nixosModules.minimal
+        ];
+        fridge = mkHost "x86_64-linux" [
+          ./hosts/fridge/configuration.nix
+          self.nixosModules.minimal
+        ];
+        db-1 = mkHost "x86_64-linux" [
+          ./hosts/db-1/configuration.nix
+          self.nixosModules.minimal
+        ];
+        wooper = mkHost "aarch64-linux" [
+          ./hosts/wooper/configuration.nix
+          self.nixosModules.default
+        ];
+        swayvm = mkHost "aarch64-linux" [
+          ./hosts/swayvm/configuration.nix
+          ./modules/nixos/home-manager.nix
+          self.nixosModules.minimal
+        ];
+        headlessvm = mkHost "aarch64-linux" [
+          ./hosts/headlessvm/configuration.nix
+          ./modules/nixos/home-manager.nix
+          self.nixosModules.minimal
+        ];
 
-        "qraspi" = nixpkgs.lib.nixosSystem {
-          system = "aarch64-linux";
-          modules = [
-            ./hosts/qraspi/configuration.nix
-            ./modules/nixos/adguard-home.nix
-            self.nixosModules.minimal
-            agenix.nixosModules.default
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "wraspi" = nixpkgs.lib.nixosSystem {
-          system = "aarch64-linux";
-          modules = [
-            ./hosts/wraspi/configuration.nix
-            ./modules/nixos/adguard-home.nix
-            self.nixosModules.minimal
-            agenix.nixosModules.default
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "mixer" = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            disko.nixosModules.disko
-            agenix.nixosModules.default
-            self.nixosModules.minimal
-            ./hosts/mixer/configuration.nix
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "k8s-lab" = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            disko.nixosModules.disko
-            agenix.nixosModules.default
-            self.nixosModules.minimal
-            ./hosts/k8s-lab/configuration.nix
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "github-runner" = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            disko.nixosModules.disko
-            agenix.nixosModules.default
-            self.nixosModules.minimal
-            ./hosts/github-runner/configuration.nix
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "fridge" = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            disko.nixosModules.disko
-            agenix.nixosModules.default
-            self.nixosModules.minimal
-            ./hosts/fridge/configuration.nix
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "db-1" = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            disko.nixosModules.disko
-            agenix.nixosModules.default
-            self.nixosModules.minimal
-            ./hosts/db-1/configuration.nix
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "wooper" = nixpkgs.lib.nixosSystem {
-          system = "aarch64-linux";
-          modules = [
-            disko.nixosModules.disko
-            agenix.nixosModules.default
-            self.nixosModules.default
-            ./hosts/wooper/configuration.nix
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "swayvm" = nixpkgs.lib.nixosSystem {
-          system = "aarch64-linux";
-          modules = [
-            ./hosts/swayvm/configuration.nix
-            ./modules/nixos/home-manager.nix
-            self.nixosModules.minimal
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "headlessvm" = nixpkgs.lib.nixosSystem {
-          system = "aarch64-linux";
-          modules = [
-            ./hosts/headlessvm/configuration.nix
-            ./modules/nixos/home-manager.nix
-            self.nixosModules.minimal
-          ];
-          specialArgs = {inherit inputs;};
-        };
-
-        "live" = nixpkgs.lib.nixosSystem {
+        live = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
             "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"

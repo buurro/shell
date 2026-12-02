@@ -1,10 +1,15 @@
 {pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
-    ./disk-config.nix
+    ../../modules/nixos/disko-lvm.nix
   ];
 
   networking.hostName = "blender";
+
+  modules.disko-lvm = {
+    device = "/dev/nvme0n1";
+    swapSize = "12G";
+  };
 
   networking.firewall = {
     enable = true;

@@ -5,11 +5,16 @@
   ...
 }: {
   imports = [
-    ./disk-config.nix
+    ../../modules/nixos/disko-lvm.nix
     ./hardware-config.nix
   ];
 
   networking.hostName = "mixer";
+
+  modules.disko-lvm = {
+    device = "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi0";
+    swapSize = "4G";
+  };
 
   networking.firewall.allowedTCPPorts = [80 443];
 

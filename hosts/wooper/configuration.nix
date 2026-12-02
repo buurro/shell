@@ -1,10 +1,15 @@
 {pkgs, ...}: {
   imports = [
-    ./disk-config.nix
+    ../../modules/nixos/disko-lvm.nix
     ./hardware-configuration.nix
   ];
 
   networking.hostName = "wooper";
+
+  modules.disko-lvm = {
+    device = "/dev/sda";
+    swapSize = "6G";
+  };
 
   networking.firewall.allowedTCPPorts = [6443];
 
