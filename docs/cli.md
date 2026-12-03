@@ -60,5 +60,6 @@ python-build-standalone interpreters it downloads — they ask for
 
 ## Managed dotfiles
 
+- `.claude/keybindings.json`
 - `.config/starship.toml`
 - `.npmrc`
