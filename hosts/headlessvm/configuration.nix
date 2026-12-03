@@ -10,7 +10,8 @@
     graphics = false; # -nographic: console on stdio, ctrl-a x to quit
     cores = 4;
     memorySize = 4096;
-    diskSize = 8192;
+    diskSize = 32768;
+    writableStoreUseTmpfs = false;
     # ssh -p 2222 marco@localhost — minimal already installs marco's key
     forwardPorts = [
       {
