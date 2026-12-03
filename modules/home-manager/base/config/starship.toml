@@ -7,7 +7,7 @@ vimcmd_symbol = '[❮](bold green)[❮](bold yellow)[❮](bold red)'
 
 [hostname]
 style = "bold blue"
-ssh_only = true
+ssh_only = false
 ssh_symbol = " "
 format = "[$hostname]($style)"
 
