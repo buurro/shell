@@ -43,6 +43,8 @@ in {
       # compinit is restored in initContent, after oh-my-zsh has loaded).
       extraConfig = ''
         ZSH_DISABLE_COMPFIX="true"
+        # neither prompt uses oh-my-zsh's git_prompt_info
+        zstyle ':omz:alpha:lib:git' async-prompt no
 
         zmodload -F zsh/files b:zf_mkdir b:zf_rm
         _zdump_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
@@ -88,9 +90,17 @@ in {
       if [[ $options[zle] = on ]]; then
         source ${fzfInit}
       fi
-      if [[ $TERM != "dumb" ]]; then
+      if [[ $TERM != "dumb" && $ZSH_PROMPT == starship ]]; then
         source ${starshipInit}
+        # starship's init forks a second process per prompt for an empty right prompt
+        RPROMPT=""
+      # gitstatus needs job control, which `zsh -i -c` (e.g. editors reading the env) lacks
+      elif [[ $TERM != "dumb" && $options[monitor] = on ]]; then
+        source ${./config/p10k.zsh}
+        source ${pkgs.zsh-powerlevel10k}/share/zsh/themes/powerlevel10k/powerlevel10k.zsh-theme
       fi
+      # otherwise autosuggestions rebinds every widget on every prompt
+      ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 
       ### Fix slowness of pastes with zsh-syntax-highlighting.zsh
       pasteinit() {
