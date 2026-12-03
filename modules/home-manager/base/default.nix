@@ -109,6 +109,7 @@ in {
       settings = {
         init.defaultBranch = "main";
         pull.rebase = true;
+        core.untrackedCache = true;
 
         user.name = inputs.self.users."${username}".fullName;
         user.email = inputs.self.users."${username}".emailFor "git";

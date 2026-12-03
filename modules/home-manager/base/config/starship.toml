@@ -103,6 +103,7 @@ symbol = " "
 
 [git_status]
 format = "([\\[$all_status$ahead_behind\\]]($style))"
+stashed = ""
 
 [golang]
 disabled = true
