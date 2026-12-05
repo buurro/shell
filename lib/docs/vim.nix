@@ -101,7 +101,14 @@
 
   ftToolRows = attrs:
     lib.mapAttrsToList (
-      ft: tools: [(md.code ft) (md.codeList tools)]
+      ft: tools: [
+        (md.code ft)
+        (md.codeList (
+          if builtins.isAttrs tools
+          then lib.attrValues (lib.filterAttrs (n: _: lib.hasPrefix "__unkeyed" n) tools)
+          else tools
+        ))
+      ]
     )
     attrs;
 

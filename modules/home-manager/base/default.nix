@@ -111,6 +111,14 @@ in {
         pull.rebase = true;
         core.untrackedCache = true;
 
+        merge.conflictStyle = "zdiff3";
+        merge.tool = "nvimdiff";
+        mergetool.prompt = false;
+        mergetool.keepBackup = false;
+        diff.tool = "nvim_difftool";
+        difftool.prompt = false;
+        difftool.nvim_difftool.cmd = ''nvim -c "packadd nvim.difftool" -d "$LOCAL" "$REMOTE"'';
+
         user.name = inputs.self.users."${username}".fullName;
         user.email = inputs.self.users."${username}".emailFor "git";
 

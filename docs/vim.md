@@ -86,17 +86,16 @@ Leader key: `<Space>` · Colorscheme: `tokyonight` (night)
 | `[c` | normal | Prev git change |
 | `<leader>hs` | visual | Stage hunk |
 | `<leader>hr` | visual | Reset hunk |
-| `<leader>hs` | normal | Stage hunk |
+| `<leader>hs` | normal | Stage/unstage hunk |
 | `<leader>hr` | normal | Reset hunk |
 | `<leader>hS` | normal | Stage buffer |
-| `<leader>hu` | normal | Undo stage hunk |
 | `<leader>hR` | normal | Reset buffer |
 | `<leader>hp` | normal | Preview hunk |
 | `<leader>hb` | normal | Blame line |
 | `<leader>hd` | normal | Diff index |
 | `<leader>hD` | normal | Diff last commit |
 | `<leader>tb` | normal | Toggle blame |
-| `<leader>tD` | normal | Toggle deleted |
+| `<leader>tD` | normal | Preview hunk inline |
 
 ### Extra keymaps (defined in Lua)
 
@@ -161,29 +160,29 @@ Leader key: `<Space>` · Colorscheme: `tokyonight` (night)
 - `jsonls`
 - `lua_ls`
 - `nil_ls`
-- `pyright`
 - `ruff`
 - `rust_analyzer`
 - `ts_ls`
+- `ty`
 
 ### Formatters (conform-nvim)
 
 | Filetype | Formatters |
 | --- | --- |
-| `css` | `prettier` |
+| `css` | `biome`, `prettier` |
 | `go` | `gofumpt` |
 | `html` | `prettier` |
-| `javascript` | `prettier` |
-| `javascriptreact` | `prettier` |
-| `json` | `prettier` |
+| `javascript` | `biome`, `prettier` |
+| `javascriptreact` | `biome`, `prettier` |
+| `json` | `biome`, `prettier` |
 | `lua` | `stylua` |
 | `markdown` | `prettier` |
 | `nix` | `alejandra` |
 | `php` | `prettier` |
 | `python` | `ruff_fix`, `ruff_format`, `ruff_organize_imports` |
 | `rust` | `rustfmt` |
-| `typescript` | `prettier` |
-| `typescriptreact` | `prettier` |
+| `typescript` | `biome`, `prettier` |
+| `typescriptreact` | `biome`, `prettier` |
 | `yaml` | `prettier` |
 
 ### Linters (nvim-lint)
@@ -194,7 +193,6 @@ Leader key: `<Space>` · Colorscheme: `tokyonight` (night)
 | `javascript` | `eslint_d` |
 | `lua` | `luacheck` |
 | `nix` | `statix` |
-| `python` | `ruff` |
 | `typescript` | `eslint_d` |
 
 ### Treesitter grammars

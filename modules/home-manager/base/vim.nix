@@ -489,8 +489,33 @@
               diagnostics.globals = ["vim"];
             };
           };
-          pyright.enable = true;
-          ruff.enable = true;
+          ruff = {
+            enable = true;
+            extraOptions.cmd.__raw = ''
+              function(dispatchers, config)
+                return vim.lsp.rpc.start({ require("venv").bin("ruff", config.root_dir), "server" }, dispatchers)
+              end
+            '';
+          };
+          ty = {
+            enable = true;
+            extraOptions = {
+              # uv workspace root first: that's where ty runs in CI and where .venv lives
+              root_markers = [
+                [
+                  "uv.lock"
+                  "ty.toml"
+                ]
+                "pyproject.toml"
+                ".git"
+              ];
+              cmd.__raw = ''
+                function(dispatchers, config)
+                  return vim.lsp.rpc.start({ require("venv").bin("ty", config.root_dir), "server" }, dispatchers)
+                end
+              '';
+            };
+          };
           ts_ls.enable = true;
           gopls.enable = true;
           rust_analyzer = {
@@ -609,19 +634,33 @@
             timeout_ms = 500;
             lsp_format = "fallback";
           };
-          formatters_by_ft = {
+          formatters = let
+            venvRuff.command.__raw = ''function(_, ctx) return require("venv").bin("ruff", ctx.dirname) end'';
+          in {
+            biome.require_cwd = true;
+            ruff_fix = venvRuff;
+            ruff_format = venvRuff;
+            ruff_organize_imports = venvRuff;
+          };
+          formatters_by_ft = let
+            biomeOrPrettier = {
+              __unkeyed-1 = "biome";
+              __unkeyed-2 = "prettier";
+              stop_after_first = true;
+            };
+          in {
             lua = ["stylua"];
             nix = ["alejandra"];
             python = ["ruff_fix" "ruff_format" "ruff_organize_imports"];
-            javascript = ["prettier"];
-            typescript = ["prettier"];
-            javascriptreact = ["prettier"];
-            typescriptreact = ["prettier"];
-            json = ["prettier"];
+            javascript = biomeOrPrettier;
+            typescript = biomeOrPrettier;
+            javascriptreact = biomeOrPrettier;
+            typescriptreact = biomeOrPrettier;
+            json = biomeOrPrettier;
             yaml = ["prettier"];
             markdown = ["prettier"];
             html = ["prettier"];
-            css = ["prettier"];
+            css = biomeOrPrettier;
             php = ["prettier"];
             go = ["gofumpt"];
             rust = ["rustfmt"];
@@ -632,7 +671,6 @@
       lint = {
         enable = true;
         lintersByFt = {
-          python = ["ruff"];
           javascript = ["eslint_d"];
           typescript = ["eslint_d"];
           lua = ["luacheck"];
@@ -667,17 +705,16 @@
               end, { desc = "Prev git change" })
               map("v", "<leader>hs", function() gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end, { desc = "Stage hunk" })
               map("v", "<leader>hr", function() gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end, { desc = "Reset hunk" })
-              map("n", "<leader>hs", gs.stage_hunk, { desc = "Stage hunk" })
+              map("n", "<leader>hs", gs.stage_hunk, { desc = "Stage/unstage hunk" })
               map("n", "<leader>hr", gs.reset_hunk, { desc = "Reset hunk" })
               map("n", "<leader>hS", gs.stage_buffer, { desc = "Stage buffer" })
-              map("n", "<leader>hu", gs.undo_stage_hunk, { desc = "Undo stage hunk" })
               map("n", "<leader>hR", gs.reset_buffer, { desc = "Reset buffer" })
               map("n", "<leader>hp", gs.preview_hunk, { desc = "Preview hunk" })
               map("n", "<leader>hb", gs.blame_line, { desc = "Blame line" })
               map("n", "<leader>hd", gs.diffthis, { desc = "Diff index" })
               map("n", "<leader>hD", function() gs.diffthis("@") end, { desc = "Diff last commit" })
               map("n", "<leader>tb", gs.toggle_current_line_blame, { desc = "Toggle blame" })
-              map("n", "<leader>tD", gs.toggle_deleted, { desc = "Toggle deleted" })
+              map("n", "<leader>tD", gs.preview_hunk_inline, { desc = "Preview hunk inline" })
             end
           '';
         };
@@ -809,6 +846,17 @@
     # ==========================================================================
     # EXTRA CONFIG (things that can't be expressed in Nix)
     # ==========================================================================
+    # Project tools from the nearest uv .venv win over the Nix-provided ones
+    extraFiles."lua/venv.lua".text = ''
+      return {
+        bin = function(name, path)
+          local venv = vim.fs.find(".venv", { path = path, upward = true, type = "directory" })[1]
+          local bin = venv and vim.fs.joinpath(venv, "bin", name)
+          return bin and vim.fn.executable(bin) == 1 and bin or name
+        end,
+      }
+    '';
+
     extraConfigLua = ''
       -- Additional Telescope keymaps
       local builtin = require("telescope.builtin")
