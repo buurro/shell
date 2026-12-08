@@ -103,7 +103,7 @@ in {
       signing = {
         format = "ssh";
         key = lib.head inputs.self.users."${username}".ssh.publicKeys;
-        signByDefault = true;
+        signByDefault = lib.mkDefault true;
         signer = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
       };
       settings = {
